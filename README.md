@@ -30,8 +30,8 @@
 ## 動作確認
 
 ```sh
-curl -I https://mnkm.github.io/
-curl -I https://mnkm.github.io/<repo>/
+curl -sIL https://mnkm.github.io/
+curl -sIL https://mnkm.github.io/<repo>/
 ```
 
-`HTTP/2 301` と `location: https://mnkm.page/...` が返れば、転送されています。
+GitHub は `location: http://mnkm.page/...` を返し、続いて Cloudflare が https へ転送します。最後の応答が 200 なら正常です。
